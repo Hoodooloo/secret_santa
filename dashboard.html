@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Secret Santa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+        h1 {
+            color: #333;
+            font-size: 28px;
+        }
+        .logout-btn {
+            padding: 8px 16px;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        .greeting {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .reveal-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .reveal-label {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        .reveal-name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .reveal-emoji {
+            font-size: 48px;
+        }
+        .waiting-card {
+            background: #fff3cd;
+            color: #856404;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #ffeaa7;
+        }
+        .waiting-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .rules {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .rules h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .rules ul {
+            list-style: none;
+            padding: 0;
+        }
+        .rules li {
+            color: #555;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .rules li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎅 Secret Santa Dashboard</h1>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </header>
+
+        <div class="greeting">
+            Hi <strong>{{ username }}</strong>! 👋
+        </div>
+
+        {% if recipient_name %}
+        <div class="reveal-card">
+            <div class="reveal-label">You are the Secret Santa for:</div>
+            <div class="reveal-name">{{ recipient_name }}</div>
+            <div class="reveal-emoji">🎁</div>
+        </div>
+        {% else %}
+        <div class="waiting-card">
+            <div class="waiting-emoji">⏳</div>
+            <h3>Secret Santa pairs are not generated yet.</h3>
+            <p>Please check back later!</p>
+        </div>
+        {% endif %}
+
+        <div class="rules">
+            <h2>📋 Rules & Guidelines</h2>
+            <ul>
+                <li>Budget: ₹200 (keep it reasonable and fun!)</li>
+                <li>You can send an e-voucher or a physical gift</li>
+                <li>Add a fun dare to make it light-hearted and memorable</li>
+                <li>Keep your Secret Santa identity a secret until the reveal</li>
+                <li>Be creative, thoughtful, and have fun with it!</li>
+            </ul>
+        </div>
+
+        <div class="rules" style="margin-top: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-left: none;">
+            <h2 style="color: white;">🎨 Gift Theme Ideas</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 14px; margin-bottom: 15px;">
+                Make your gift exchange more fun by choosing a creative theme! Here are some ideas:
+            </p>
+            <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <li style="color: white;"><strong>🧣 Ugly Sweaters</strong> - Festive & cozy knitwear</li>
+                <li style="color: white;"><strong>🎬 Holiday Movies</strong> - Film-inspired gifts</li>
+                <li style="color: white;"><strong>🏪 Local Goods</strong> - Support local artisans</li>
+                <li style="color: white;"><strong>🎨 Color Theme</strong> - All gifts in one color</li>
+                <li style="color: white;"><strong>🍕 Food & Drink</strong> - Edible delights</li>
+                <li style="color: white;"><strong>⏰ Time Capsule</strong> - Nostalgic items</li>
+                <li style="color: white;"><strong>🎓 Skills Exchange</strong> - Teach something new</li>
+                <li style="color: white;"><strong>🌱 Eco-Friendly</strong> - Sustainable choices</li>
+                <li style="color: white;"><strong>💝 Charity Gifts</strong> - Donate in their name</li>
+                <li style="color: white;"><strong>🎮 Pop Culture</strong> - Trending memes & moments</li>
+                <li style="color: white;"><strong>📚 Books & Media</strong> - Entertainment picks</li>
+                <li style="color: white;"><strong>🧘 Self-Care</strong> - Wellness & relaxation</li>
+            </ul>
+            <p style="color: rgba(255,255,255,0.9); font-size: 13px; margin-top: 15px; font-style: italic;">
+                💡 Tip: Agree on a theme with your team before shopping for more cohesive and creative exchanges!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
